@@ -1,5 +1,5 @@
 import {
-  Clock,
+  Timer,
   DoubleSide,
   IcosahedronGeometry,
   Mesh,
@@ -15,7 +15,7 @@ export function createFluidScene(canvas) {
     canvas,
     alpha: true,
     antialias: false,
-    powerPreference: 'high-performance',
+    powerPreference: 'default',
   });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 
@@ -72,8 +72,8 @@ export function createFluidScene(canvas) {
   scene.add(blob);
 
   const pointer = { x: 0.5, y: 0.5 };
-  const clock = new Clock();
-  let frameId;
+  const timer = new Timer();
+  let frameId = null;
 
   const resize = () => {
     renderer.setSize(innerWidth, innerHeight, false);
@@ -86,21 +86,44 @@ export function createFluidScene(canvas) {
     pointer.y = 1 - event.clientY / innerHeight;
   };
   const render = () => {
-    if (!document.hidden) {
-      uniforms.uTime.value = clock.getElapsedTime();
-      uniforms.uPointer.value.x += (pointer.x - uniforms.uPointer.value.x) * 0.025;
-      uniforms.uPointer.value.y += (pointer.y - uniforms.uPointer.value.y) * 0.025;
-      blob.rotation.x += 0.0015;
-      blob.rotation.y += 0.0025;
-      renderer.render(scene, camera);
-    }
+    timer.update();
+    const delta = Math.min(timer.getDelta(), 0.05);
+    uniforms.uTime.value += delta;
+    const smoothing = 1 - Math.exp(-1.5 * delta);
+    uniforms.uPointer.value.x += (pointer.x - uniforms.uPointer.value.x) * smoothing;
+    uniforms.uPointer.value.y += (pointer.y - uniforms.uPointer.value.y) * smoothing;
+    blob.rotation.x += 0.09 * delta;
+    blob.rotation.y += 0.15 * delta;
+    renderer.render(scene, camera);
     frameId = requestAnimationFrame(render);
   };
 
+  // Only the translucent sections expose the canvas.
+  const visible = new Set();
+  const updateRendering = () => {
+    const covered = document.body.matches('.menu-open, .dialog-open');
+    if (document.hidden || covered || !visible.size) {
+      cancelAnimationFrame(frameId);
+      frameId = null;
+    } else if (frameId === null) {
+      timer.reset();
+      frameId = requestAnimationFrame(render);
+    }
+  };
+  const sections = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    updateRendering();
+  });
+  document.querySelectorAll('.manifesto, .services').forEach(section => sections.observe(section));
+  const overlays = new MutationObserver(updateRendering);
+  overlays.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', updateRendering);
   window.addEventListener('resize', resize);
   window.addEventListener('pointermove', updatePointer);
   resize();
-  render();
 
   return {
     blob,
@@ -108,6 +131,10 @@ export function createFluidScene(canvas) {
       cancelAnimationFrame(frameId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', updatePointer);
+      sections.disconnect();
+      overlays.disconnect();
+      document.removeEventListener('visibilitychange', updateRendering);
+      timer.dispose();
       geometry.dispose();
       material.dispose();
       renderer.dispose();

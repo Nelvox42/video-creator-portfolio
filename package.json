@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build"
+    "build": "vite build",
+    "test": "node tests/portfolio.mjs"
   },
   "dependencies": {
+    "@fontsource/anton": "5.3.1",
     "@vitejs/plugin-basic-ssl": "latest",
     "gsap": "latest",
     "lucide": "latest",

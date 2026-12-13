@@ -1,0 +1,63 @@
+// video 填 MP4/WebM 文件地址，watchUrl 填外部播放页。没有片源时仅显示封面。
+export const projects = {
+  neon: {
+    video: '',
+    watchUrl: '',
+    title: 'NEON PULSE',
+    kicker: 'MUSIC FILM / 2026',
+    intro: '把一场现场演出压缩成两分钟的电流：先让声音建立空间，再让光线打破它。',
+    facts: [
+      ['ROLE', 'Creative direction / Edit'],
+      ['SCOPE', 'Concept / Film / Grade'],
+      ['FORMAT', 'Hero film / Social cutdowns'],
+      ['DURATION', '02:14'],
+    ],
+    idea: '以“脉冲”作为贯穿全片的视觉规则。画面不追求完整记录演出，而是捕捉音乐最接近失控的瞬间。',
+    approach: '现场使用低照度与高反差灯光建立层次，后期以鼓点驱动剪辑，在冷色空间中保留少量高饱和霓虹。',
+  },
+  afterimage: {
+    video: '',
+    watchUrl: '',
+    title: 'AFTERIMAGE',
+    kicker: 'FASHION FILM / 2025',
+    intro: '关于身体、服装与残像的一次短暂实验，让每个动作在离开画面后仍然继续发生。',
+    facts: [
+      ['ROLE', 'Director / Editor'],
+      ['SCOPE', 'Treatment / Shoot / Post'],
+      ['FORMAT', 'Campaign film / Vertical edits'],
+      ['DURATION', '00:47'],
+    ],
+    idea: '将服装的轮廓看作运动留下的证据，通过重复、错位和短暂曝光，让静态造型产生持续向前的力量。',
+    approach: '摄影机保持克制，主要变化来自人物动作和光源。剪辑使用帧间叠化与速度变化制造记忆残留感。',
+  },
+  liminal: {
+    video: '',
+    watchUrl: '',
+    title: 'LIMINAL',
+    kicker: 'CAMPAIGN / 2025',
+    intro: '一支发生在边界空间里的品牌影像：人物始终在抵达之前，也始终在离开之后。',
+    facts: [
+      ['ROLE', 'Visual direction'],
+      ['SCOPE', 'Concept / Direction / Motion'],
+      ['FORMAT', 'Campaign film / Stills'],
+      ['DURATION', '01:08'],
+    ],
+    idea: '用走廊、幕布和不可见的出口构成没有明确时间的空间，让产品不依赖情节，而依赖氛围被记住。',
+    approach: '通过固定构图与缓慢移动制造张力，使用材质、阴影和留白建立统一视觉，并为平面物料同步设计关键帧。',
+  },
+  dawn: {
+    video: '',
+    watchUrl: '',
+    title: 'SYNTHETIC DAWN',
+    kicker: 'SHORT FILM / 2024',
+    intro: '在一座尚未醒来的城市里，真实日出与人造光第一次变得难以区分。',
+    facts: [
+      ['ROLE', 'Director / Co-writer'],
+      ['SCOPE', 'Development / Production / Post'],
+      ['FORMAT', 'Narrative short'],
+      ['DURATION', '08:32'],
+    ],
+    idea: '以清晨作为人物关系的临界点。故事不解释城市为何改变，而是让光线、噪声和空旷街道逐步暴露这种变化。',
+    approach: '在真实黎明前后完成主要拍摄，用有限色温区分自然与人造光源；声音设计承担画外世界的叙事。',
+  },
+};

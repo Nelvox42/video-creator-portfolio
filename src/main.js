@@ -1,9 +1,11 @@
+import '@fontsource/anton/latin-400.css';
 import './style.css';
+import { projects } from './projects.js';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   createIcons,
-  ArrowDownRight,
+  ArrowLeft, ArrowRight,
   ArrowUp,
   ArrowUpRight,
   Copy,
@@ -11,65 +13,10 @@ import {
 } from 'lucide';
 
 gsap.registerPlugin(ScrollTrigger);
-createIcons({ icons: { ArrowDownRight, ArrowUp, ArrowUpRight, Copy, X } });
+createIcons({ icons: { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Copy, X } });
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
-
-const projects = {
-  neon: {
-    title: 'NEON PULSE',
-    kicker: 'MUSIC FILM / 2026',
-    intro: '把一场现场演出压缩成两分钟的电流：先让声音建立空间，再让光线打破它。',
-    facts: [
-      ['ROLE', 'Creative direction / Edit'],
-      ['SCOPE', 'Concept / Film / Grade'],
-      ['FORMAT', 'Hero film / Social cutdowns'],
-      ['DURATION', '02:14'],
-    ],
-    idea: '以“脉冲”作为贯穿全片的视觉规则。画面不追求完整记录演出，而是捕捉音乐最接近失控的瞬间。',
-    approach: '现场使用低照度与高反差灯光建立层次，后期以鼓点驱动剪辑，在冷色空间中保留少量高饱和霓虹。',
-  },
-  afterimage: {
-    title: 'AFTERIMAGE',
-    kicker: 'FASHION FILM / 2025',
-    intro: '关于身体、服装与残像的一次短暂实验，让每个动作在离开画面后仍然继续发生。',
-    facts: [
-      ['ROLE', 'Director / Editor'],
-      ['SCOPE', 'Treatment / Shoot / Post'],
-      ['FORMAT', 'Campaign film / Vertical edits'],
-      ['DURATION', '00:47'],
-    ],
-    idea: '将服装的轮廓看作运动留下的证据，通过重复、错位和短暂曝光，让静态造型产生持续向前的力量。',
-    approach: '摄影机保持克制，主要变化来自人物动作和光源。剪辑使用帧间叠化与速度变化制造记忆残留感。',
-  },
-  liminal: {
-    title: 'LIMINAL',
-    kicker: 'CAMPAIGN / 2025',
-    intro: '一支发生在边界空间里的品牌影像：人物始终在抵达之前，也始终在离开之后。',
-    facts: [
-      ['ROLE', 'Visual direction'],
-      ['SCOPE', 'Concept / Direction / Motion'],
-      ['FORMAT', 'Campaign film / Stills'],
-      ['DURATION', '01:08'],
-    ],
-    idea: '用走廊、幕布和不可见的出口构成没有明确时间的空间，让产品不依赖情节，而依赖氛围被记住。',
-    approach: '通过固定构图与缓慢移动制造张力，使用材质、阴影和留白建立统一视觉，并为平面物料同步设计关键帧。',
-  },
-  dawn: {
-    title: 'SYNTHETIC DAWN',
-    kicker: 'SHORT FILM / 2024',
-    intro: '在一座尚未醒来的城市里，真实日出与人造光第一次变得难以区分。',
-    facts: [
-      ['ROLE', 'Director / Co-writer'],
-      ['SCOPE', 'Development / Production / Post'],
-      ['FORMAT', 'Narrative short'],
-      ['DURATION', '08:32'],
-    ],
-    idea: '以清晨作为人物关系的临界点。故事不解释城市为何改变，而是让光线、噪声和空旷街道逐步暴露这种变化。',
-    approach: '在真实黎明前后完成主要拍摄，用有限色温区分自然与人造光源；声音设计承担画外世界的叙事。',
-  },
-};
 
 function initPageMotion() {
   if (reducedMotion) return;
@@ -167,6 +114,8 @@ function setMenu(open, returnFocus = true) {
   menu.inert = !open;
   main.inert = open;
   brand.inert = open;
+  document.querySelector('.quick-nav').inert = open;
+  document.querySelector('.contact-nav').inert = open;
   document.body.classList.toggle('menu-open', open);
 
   if (open) {
@@ -216,14 +165,56 @@ function renderFacts(facts) {
   }));
 }
 
-function openProject(button) {
-  const project = projects[button.dataset.project];
-  if (!project) return;
+const cards = [...document.querySelectorAll('[data-project]')];
+const heroImage = document.querySelector('.hero-media img');
+const featured = document.querySelector('.featured');
+const player = dialog.querySelector('video');
+const watch = dialog.querySelector('.watch');
+const nextCase = dialog.querySelector('.dialog-next');
+let selected = 0;
+let activeCase = 0;
+const projectAt = index => projects[cards[index].dataset.project];
 
-  const sourceImage = button.querySelector('img');
-  projectTrigger = button;
-  dialogImage.src = sourceImage.currentSrc || sourceImage.src;
+function selectProject(step) {
+  selected = (selected + step + cards.length) % cards.length;
+  const image = cards[selected].querySelector('img');
+  heroImage.src = image.src;
+  heroImage.alt = image.alt;
+  if (!reducedMotion) gsap.fromTo(heroImage, { opacity: 0.35, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.65, overwrite: true });
+  featured.querySelector('span').textContent = projectAt(selected).title;
+  document.querySelector('.count b').textContent = String(selected + 1).padStart(2, '0');
+  document.querySelector('.track i').style.transform = `translateX(${selected * 100}%)`;
+}
+
+document.querySelector('.previous').addEventListener('click', () => selectProject(-1));
+document.querySelector('.next').addEventListener('click', () => selectProject(1));
+featured.addEventListener('click', () => openProject(selected, featured));
+
+function resetPlayer() {
+  player.pause();
+  player.removeAttribute('src');
+  player.load();
+  player.hidden = true;
+}
+
+function openProject(index, trigger) {
+  activeCase = index;
+  const project = projectAt(index);
+  if (trigger) projectTrigger = trigger;
+  const sourceImage = cards[index].querySelector('img');
+  resetPlayer();
+  dialogImage.src = sourceImage.src;
   dialogImage.alt = sourceImage.alt;
+  dialogImage.hidden = Boolean(project.video);
+  if (project.video) {
+    player.poster = sourceImage.src;
+    player.src = project.video;
+    player.hidden = false;
+    player.setAttribute('aria-label', project.title);
+  }
+  watch.hidden = !project.watchUrl;
+  if (project.watchUrl) watch.href = project.watchUrl;
+  nextCase.textContent = `下一部  /  ${projectAt((index + 1) % cards.length).title}  →`;
   dialogTitle.textContent = project.title;
   dialogKicker.textContent = project.kicker;
   dialogIntro.textContent = project.intro;
@@ -232,18 +223,19 @@ function openProject(button) {
   renderFacts(project.facts);
   cursor.classList.remove('view');
   document.body.classList.add('dialog-open');
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
+  dialog.querySelector('.dialog-close').focus({ preventScroll: true });
 }
 
-document.querySelectorAll('[data-project]').forEach((button) => {
-  button.addEventListener('click', () => openProject(button));
-});
+cards.forEach((button, index) => button.addEventListener('click', () => openProject(index, button)));
+nextCase.addEventListener('click', () => openProject((activeCase + 1) % cards.length));
 dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (event) => {
   if (event.target === dialog) dialog.close();
 });
 dialog.addEventListener('close', () => {
+  resetPlayer();
   document.body.classList.remove('dialog-open');
   cursor.classList.remove('view');
   projectTrigger?.focus();
@@ -251,8 +243,12 @@ dialog.addEventListener('close', () => {
 
 const cursor = document.querySelector('.cursor');
 if (finePointer && !reducedMotion) {
+  document.documentElement.classList.add('custom-cursor');
+  const moveX = gsap.quickTo(cursor, 'x', { duration: 0.16, ease: 'power2.out' });
+  const moveY = gsap.quickTo(cursor, 'y', { duration: 0.16, ease: 'power2.out' });
   window.addEventListener('pointermove', (event) => {
-    gsap.to(cursor, { x: event.clientX, y: event.clientY, duration: 0.16, ease: 'power2.out' });
+    moveX(event.clientX);
+    moveY(event.clientY);
   });
   document.querySelectorAll('.cursor-view').forEach((element) => {
     element.addEventListener('mouseenter', () => cursor.classList.add('view'));
@@ -273,10 +269,13 @@ if (finePointer && !reducedMotion) {
   });
 }
 
+let copyTimer;
 async function copyEmail(button) {
   const email = button.dataset.email;
+  let copied = false;
   try {
     await navigator.clipboard.writeText(email);
+    copied = true;
   } catch {
     const textarea = document.createElement('textarea');
     textarea.value = email;
@@ -284,13 +283,20 @@ async function copyEmail(button) {
     textarea.style.opacity = '0';
     document.body.append(textarea);
     textarea.select();
-    document.execCommand('copy');
-    textarea.remove();
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    } finally {
+      textarea.remove();
+      button.focus({ preventScroll: true });
+    }
   }
 
   const label = button.querySelector('span');
-  label.textContent = '已复制';
-  window.setTimeout(() => { label.textContent = '复制邮箱'; }, 1800);
+  label.textContent = copied ? '已复制' : '复制失败，请手动复制';
+  clearTimeout(copyTimer);
+  copyTimer = window.setTimeout(() => { label.textContent = '复制邮箱'; }, 1800);
 }
 
 document.querySelector('.copy-email').addEventListener('click', (event) => copyEmail(event.currentTarget));
@@ -299,8 +305,11 @@ document.querySelector('.to-top').addEventListener('click', () => {
 });
 
 initPageMotion();
-if ('requestIdleCallback' in window) {
-  window.requestIdleCallback(initFluid, { timeout: 800 });
-} else {
-  window.setTimeout(initFluid, 200);
+if (!reducedMotion && 'IntersectionObserver' in window) {
+  const preload = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    preload.disconnect();
+    initFluid();
+  }, { rootMargin: '600px' });
+  document.querySelectorAll('.manifesto, .services').forEach(section => preload.observe(section));
 }

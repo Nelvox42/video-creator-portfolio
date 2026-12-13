@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="VOIDFRAME - 上海导演、剪辑师与动态影像创作者作品集" />
+    <meta name="description" content="VOIDFRAME - 个人影像作品集，导演、剪辑与动态视觉" />
     <meta name="theme-color" content="#080908" />
-    <title>VOIDFRAME - Motion Director</title>
+    <title>VOIDFRAME — 导演 / 剪辑 / 动态影像</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080908'/%3E%3Cpath d='M12 15h10l10 34 10-34h10L37 55H27z' fill='%23d8ff00'/%3E%3C/svg%3E" />
   </head>
   <body>
@@ -14,8 +14,11 @@
     <div class="noise" aria-hidden="true"></div>
 
     <header class="topbar">
-      <a class="brand magnetic" href="#top" aria-label="返回首页">VOID<span>/</span>FRAME</a>
-      <div class="status"><i aria-hidden="true"></i> AVAILABLE FOR SELECTED PROJECTS</div>
+      <a class="brand magnetic" href="#top" aria-label="返回首页"><svg viewBox="0 0 52 32" aria-hidden="true"><path fill="currentColor" d="M0 0h10l5 19L26 0h10L17 32H9zm24 32L42 0h10L34 32z"/></svg>VOIDFRAME</a>
+      <nav class="quick-nav" aria-label="主导航">
+        <a href="#work">作品</a><a href="#about">关于我</a><a href="#services">创作方向</a>
+      </nav>
+      <a href="#contact" class="contact-nav">联系我 <i data-lucide="arrow-up-right"></i></a>
       <button
         class="menu-btn magnetic"
         type="button"
@@ -26,52 +29,35 @@
     </header>
 
     <nav class="menu" id="site-menu" aria-hidden="true" inert>
-      <a href="#about"><small>01</small>关于</a>
-      <a href="#work"><small>02</small>作品</a>
-      <a href="#services"><small>03</small>能力</a>
+      <a href="#work"><small>01</small>作品</a>
+      <a href="#about"><small>02</small>关于我</a>
+      <a href="#services"><small>03</small>创作方向</a>
       <a href="#contact"><small>04</small>联系</a>
     </nav>
 
     <main id="content">
       <section class="hero" id="top">
         <div class="hero-media">
-          <img src="./assets/hero.jpg" alt="现场音乐影像创作画面" fetchpriority="high" />
+          <img src="./assets/neon.jpg" alt="NEON PULSE 演出现场" fetchpriority="high" />
         </div>
         <div class="hero-shade"></div>
         <div class="hero-copy">
-          <p class="kicker reveal">DIRECTOR / EDITOR / VISUAL ARTIST</p>
-          <h1 aria-label="Frames that refuse to stand still">
-            <span class="line"><span>FRAMES THAT</span></span>
-            <span class="line offset"><span>REFUSE TO</span></span>
-            <span class="line"><span>STAND <em>STILL</em></span></span>
-          </h1>
-          <div class="hero-foot reveal">
-            <p>在秩序与失控之间，<br />制造值得被记住的画面。</p>
-            <a href="#work" class="round-link magnetic" aria-label="浏览作品"><i data-lucide="arrow-down-right"></i></a>
-          </div>
+          <p class="kicker reveal"><i></i> DIRECTOR &nbsp;/&nbsp; EDITOR &nbsp;/&nbsp; VISUAL ARTIST</p>
+          <h1 class="line"><span>VOIDFRAME<em>.</em></span></h1>
+          <p class="hero-intro reveal">我是 VOIDFRAME，拍摄音乐现场、时尚与叙事短片。</p>
         </div>
-        <div class="frame-code">VF-26 / SHANGHAI</div>
-      </section>
-
-      <section class="manifesto" id="about">
-        <div class="section-tag">[ 01 - 关于 ]</div>
-        <div class="manifesto-inner">
-          <p class="manifesto-text">我不拍摄<span>内容</span>。我设计情绪的轨迹，让节奏、光线与声音在同一帧里发生碰撞。</p>
-          <div class="about-copy">
-            <p>VOIDFRAME 是一间位于上海的独立影像工作室，专注音乐、时尚与品牌叙事。从概念、导演到剪辑和调色，我们用一套连贯的视觉语言完成每个项目。</p>
-            <dl>
-              <div><dt>BASE</dt><dd>Shanghai / Worldwide</dd></div>
-              <div><dt>FOCUS</dt><dd>Music / Fashion / Culture</dd></div>
-              <div><dt>AVAILABLE</dt><dd>Selected projects in 2026</dd></div>
-            </dl>
-          </div>
+        <div class="hero-foot" role="group" aria-label="精选作品切换">
+          <button class="featured" type="button" aria-haspopup="dialog"><span aria-live="polite">NEON PULSE</span><i data-lucide="arrow-up-right"></i></button>
+          <div class="track" aria-hidden="true"><i></i></div>
+          <span class="count"><b>01</b> / 04</span>
+          <button type="button" class="previous" aria-label="上一部作品"><i data-lucide="arrow-left"></i></button>
+          <button type="button" class="next" aria-label="下一部作品"><i data-lucide="arrow-right"></i></button>
         </div>
-        <div class="orbit-word" aria-hidden="true">IMAGE / SOUND / MOTION / IMAGE / SOUND / MOTION /</div>
       </section>
 
       <section class="works" id="work">
         <div class="work-head">
-          <div class="section-tag">[ 02 - 精选作品 ]</div>
+          <div class="section-tag">[ 01 - 精选作品 ]</div>
           <p>2024-2026 / 04 PROJECTS</p>
         </div>
 
@@ -87,7 +73,7 @@
         <div class="project-grid">
           <article class="project project-tall">
             <button class="project-media cursor-view" type="button" data-project="afterimage" aria-haspopup="dialog" aria-label="查看 AFTERIMAGE 项目详情">
-              <img src="./assets/afterimage.jpg" alt="AFTERIMAGE 人物短片" loading="lazy" />
+              <img src="./assets/afterimage.jpg" alt="AFTERIMAGE 麦克风特写" loading="lazy" />
               <span class="project-index">02</span>
               <span class="project-action">OPEN CASE</span>
             </button>
@@ -95,7 +81,7 @@
           </article>
           <article class="project project-square">
             <button class="project-media cursor-view" type="button" data-project="liminal" aria-haspopup="dialog" aria-label="查看 LIMINAL 项目详情">
-              <img src="./assets/liminal.jpg" alt="LIMINAL 时尚影像" loading="lazy" />
+              <img src="./assets/liminal.jpg" alt="LIMINAL 时尚人像" loading="lazy" />
               <span class="project-index">03</span>
               <span class="project-action">OPEN CASE</span>
             </button>
@@ -105,7 +91,7 @@
 
         <article class="project project-wide last-project">
           <button class="project-media cursor-view" type="button" data-project="dawn" aria-haspopup="dialog" aria-label="查看 SYNTHETIC DAWN 项目详情">
-            <img src="./assets/dawn.jpg" alt="SYNTHETIC DAWN 电影影像" loading="lazy" />
+            <img src="./assets/dawn.jpg" alt="SYNTHETIC DAWN 外景场记板" loading="lazy" />
             <span class="project-index">04</span>
             <span class="project-action">OPEN CASE</span>
           </button>
@@ -113,8 +99,23 @@
         </article>
       </section>
 
+      <section class="manifesto" id="about">
+        <div class="section-tag">[ 02 - 关于我 ]</div>
+        <div class="manifesto-inner">
+          <p class="manifesto-text">我用<span>剪辑</span>把现场的节奏带进画面。</p>
+          <div class="about-copy">
+            <p>我是 VOIDFRAME，做导演、剪辑和动态视觉。在《NEON PULSE》里，我用鼓点串起演出现场。在《SYNTHETIC DAWN》里，我让镜头慢下来，等天光和街灯融在一起。</p>
+            <dl>
+              <div><dt>ROLE</dt><dd>导演 / 剪辑 / 动态视觉</dd></div>
+              <div><dt>FOCUS</dt><dd>音乐 / 时尚 / 叙事</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="orbit-word" aria-hidden="true">IMAGE / SOUND / MOTION / IMAGE / SOUND / MOTION /</div>
+      </section>
+
       <section class="services" id="services">
-        <div class="section-tag">[ 03 - 能力 ]</div>
+        <div class="section-tag">[ 03 - 创作方向 ]</div>
         <div class="service-list">
           <div><span>01</span><h3>创意 / 导演</h3><p>概念开发、视觉提案、现场导演</p></div>
           <div><span>02</span><h3>拍摄 / 灯光</h3><p>摄影设计、灯光规划、现场执行</p></div>
@@ -140,10 +141,10 @@
         <a class="contact-link" href="mailto:hello@voidframe.studio"><span>LET'S MAKE</span><span>SOMETHING MOVE</span></a>
         <div class="contact-meta">
           <p>新项目、合作与制作咨询<br /><a href="mailto:hello@voidframe.studio">hello@voidframe.studio</a></p>
-          <button class="copy-email" type="button" data-email="hello@voidframe.studio"><i data-lucide="copy"></i><span>复制邮箱</span></button>
+          <button class="copy-email" type="button" data-email="hello@voidframe.studio"><i data-lucide="copy"></i><span aria-live="polite">复制邮箱</span></button>
         </div>
         <div class="footer-bottom">
-          <p>&copy; 2026 VOIDFRAME STUDIO</p>
+          <p>&copy; 2026 VOIDFRAME</p>
           <div><a href="#work">SELECTED WORK</a><a href="#about">ABOUT</a><a href="mailto:hello@voidframe.studio">EMAIL</a></div>
           <button class="to-top magnetic" type="button" aria-label="返回顶部"><i data-lucide="arrow-up"></i></button>
         </div>
@@ -153,16 +154,18 @@
     <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
       <div class="dialog-shell">
         <button class="dialog-close" type="button" aria-label="关闭项目详情"><i data-lucide="x"></i></button>
-        <div class="dialog-media"><img alt="" /></div>
+        <div class="dialog-media"><img alt="" /><video hidden controls playsinline preload="none"></video></div>
         <div class="dialog-content">
           <p class="dialog-kicker"></p>
           <h2 id="dialog-title"></h2>
           <p class="dialog-intro"></p>
+          <a class="watch" hidden target="_blank" rel="noopener noreferrer">观看影片 ↗</a>
           <dl class="dialog-facts"></dl>
           <div class="dialog-story">
             <div><h3>THE IDEA</h3><p data-field="idea"></p></div>
             <div><h3>THE APPROACH</h3><p data-field="approach"></p></div>
           </div>
+          <button type="button" class="dialog-next"></button>
           <a class="dialog-cta" href="mailto:hello@voidframe.studio?subject=Project%20inquiry">START A PROJECT <i data-lucide="arrow-up-right"></i></a>
         </div>
       </div>
